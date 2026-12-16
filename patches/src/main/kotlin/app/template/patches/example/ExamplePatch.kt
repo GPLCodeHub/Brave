@@ -2,6 +2,9 @@ package app.template.patches.example
 
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.patch.ApkFileType
+import app.morphe.patcher.patch.AppTarget
+import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
@@ -122,8 +125,24 @@ val enablePhoneExtensionButtonPatch = bytecodePatch(
     name = "Show extension button on phone toolbar",
     description = "Injects extension_toolbar_container into toolbar_phone.xml without switching Brave to tablet layout.",
 ) {
-    compatibleWith("com.brave.browser_beta")
-    compatibleWith("com.brave.browser_nightly")
+    compatibleWith(
+        Compatibility(
+            name = "Brave Browser Beta",
+            packageName = "com.brave.browser_beta",
+            apkFileType = ApkFileType.APK,
+            appIconColor = 0xFB542B,
+            targets = listOf(AppTarget(version = null, isExperimental = true))
+        )
+    )
+    compatibleWith(
+        Compatibility(
+            name = "Brave Browser Nightly",
+            packageName = "com.brave.browser_nightly",
+            apkFileType = ApkFileType.APK,
+            appIconColor = 0xFB542B,
+            targets = listOf(AppTarget(version = null, isExperimental = true))
+        )
+    )
 
     dependsOn(injectExtensionButtonResourcePatch)
 
