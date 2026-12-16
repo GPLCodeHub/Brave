@@ -122,9 +122,6 @@ val enablePhoneExtensionButtonPatch = bytecodePatch(
     name = "Show extension button on phone toolbar",
     description = "Injects extension_toolbar_container into toolbar_phone.xml without switching Brave to tablet layout.",
 ) {
-    compatibleWith("com.brave.browser_beta")
-    compatibleWith("com.brave.browser_nightly")
-
     dependsOn(injectExtensionButtonResourcePatch)
 
     execute {
