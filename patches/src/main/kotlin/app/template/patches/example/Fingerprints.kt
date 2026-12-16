@@ -1,4 +1,4 @@
-package com.custom.morphe.patches.brave.extensions
+package package app.template.patches.example
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.resourceLiteral
